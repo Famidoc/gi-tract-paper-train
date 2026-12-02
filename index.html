@@ -136,6 +136,17 @@
     box-shadow: 0 4px 0 #8d7ea0;
     opacity: 0.9;
   }
+  .splash-tip {
+    margin: 10px 0 18px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fff6e0;
+    border: 1.5px dashed rgba(255, 179, 71, 0.75);
+    color: #6b4b22;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
   .splash-footer {
     margin-top: 16px;
     font-size: 12px;
@@ -143,23 +154,82 @@
     color: var(--muted);
     letter-spacing: 0.03em;
   }
-  .ext-btn {
+  #splash-inapp {
     display: none;
     position: relative;
     z-index: 1;
-    appearance: none;
-    border: 1.5px solid rgba(84, 180, 235, 0.7);
+  }
+  #splash-inapp.show { display: block; }
+  .inapp-box {
+    margin: 0 0 14px;
+    padding: 13px 15px;
+    border-radius: 14px;
     background: #eef9ff;
-    color: #20638c;
-    border-radius: 12px;
-    padding: 9px 16px;
-    margin-top: 12px;
-    font-family: inherit;
+    border: 1.5px solid rgba(84, 180, 235, 0.65);
+    color: #1f4f6e;
     font-size: 13.5px;
+    line-height: 1.65;
+    text-align: left;
+  }
+  .inapp-steps {
+    display: none;
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #fff6e0;
+    border: 1.5px dashed rgba(255, 179, 71, 0.8);
+    color: #5c3f18;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: left;
+  }
+  .inapp-steps.show { display: block; }
+  .inapp-primary-btn {
+    width: 100%;
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 13px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4ea8de, #43c59e);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    box-shadow: 0 5px 0 #2e84ad, 0 10px 20px rgba(78, 168, 222, 0.28);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .inapp-primary-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #2e84ad;
+  }
+  .inapp-copy-btn {
+    margin-top: 10px;
+    appearance: none;
+    border: 1.5px solid rgba(53, 40, 61, 0.18);
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-family: inherit;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
   }
-  .ext-btn.show { display: inline-block; }
+  .inapp-continue-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
   #webgl-lost-banner {
     display: none;
     position: fixed;
@@ -418,10 +488,28 @@
   <div class="splash-card">
     <div class="splash-tag">v3.0 陽光繪本玩具箱・張醫師原創風格</div>
     <h1>食物進入腸胃道的小火車</h1>
-    <p>跟著「張醫師紙偶車長」駕駛糖果積木小火車，搭配輕快的玩具交響配樂，從口腔出發收集七大消化道紀念郵戳，探索食物變身營養的快樂旅程！<br><small>（拖曳畫面可微調視角・點擊站名可跳轉並查看消化小百科）</small></p>
-    <div id="splash-notice" role="alert"></div>
-    <button id="btn-start-journey" class="start-btn" disabled>⏳ 正在摺疊陽光紙雕玩具箱…</button>
-    <div><button id="btn-open-external" class="ext-btn" type="button">🌐 改用手機預設瀏覽器開啟（最高畫質）</button></div>
+
+    <div id="splash-normal">
+      <p>跟著「張醫師紙偶車長」駕駛糖果積木小火車，搭配輕快的玩具交響配樂，從口腔出發收集七大消化道紀念郵戳，探索食物變身營養的快樂旅程！<br><small>（拖曳畫面可微調視角・點擊站名可跳轉並查看消化小百科）</small></p>
+      <div class="splash-tip">💡 電腦大螢幕觀看效果最佳；手機請使用預設瀏覽器（Chrome / Safari）開啟</div>
+      <div id="splash-notice" role="alert"></div>
+      <button id="btn-start-journey" class="start-btn" disabled>⏳ 正在摺疊陽光紙雕玩具箱…</button>
+    </div>
+
+    <div id="splash-inapp">
+      <div class="inapp-box">
+        偵測到您正使用 <strong>App 內建瀏覽器</strong>。<br>
+        為呈現最精緻的 3D 紙雕畫質與立體配樂，建議使用<strong>電腦</strong>或改用<strong>手機預設瀏覽器（Chrome / Safari）</strong>開啟，畫面最流暢、不易閃退！
+      </div>
+      <div id="inapp-ios-steps" class="inapp-steps">
+        ① 點擊畫面角落的「⋯」圖示<br>
+        ② 選擇「在外部瀏覽器開啟」或「以 Safari 開啟」
+      </div>
+      <button id="btn-inapp-primary" class="inapp-primary-btn" type="button">🌐 一鍵以預設瀏覽器開啟</button>
+      <div><button id="btn-inapp-copy" class="inapp-copy-btn" type="button">📋 複製網頁連結</button></div>
+      <div><button id="btn-inapp-continue" class="inapp-continue-link" type="button">仍要在此內建瀏覽器直接載入（輕量版）</button></div>
+    </div>
+
     <div class="splash-footer">@2026 by Famidoc Chang &amp; Antigravity</div>
   </div>
 </div>
@@ -465,11 +553,29 @@
 (function () {
   var notice = document.getElementById('splash-notice');
   var btn = document.getElementById('btn-start-journey');
+  var splashNormal = document.getElementById('splash-normal');
+  var splashInApp = document.getElementById('splash-inapp');
+  var iosSteps = document.getElementById('inapp-ios-steps');
+  var btnInAppPrimary = document.getElementById('btn-inapp-primary');
+  var btnInAppCopy = document.getElementById('btn-inapp-copy');
+  var btnInAppContinue = document.getElementById('btn-inapp-continue');
+  var sceneLoaded = false;
+
   function showNotice(html) {
     if (!notice) return;
     notice.innerHTML = html;
     notice.classList.add('show');
   }
+
+  function load3DScene() {
+    if (sceneLoaded) return;
+    sceneLoaded = true;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = './src/scene.js';
+    document.body.appendChild(s);
+  }
+
   if (location.protocol === 'file:') {
     if (btn) btn.style.display = 'none';
     showNotice(
@@ -481,6 +587,7 @@
     );
     return;
   }
+
   window.addEventListener('error', function (e) {
     showNotice('<strong>載入場景時發生錯誤：</strong><br>' + (e && e.message ? e.message : '未知錯誤'));
   });
@@ -489,29 +596,118 @@
     showNotice('<strong>3D 模組載入失敗：</strong><br>' + msg);
   });
 
-  function openExternalBrowser() {
+  var ua = navigator.userAgent || '';
+  var isCapture = new URLSearchParams(location.search).has('capture');
+  var isInApp = !isCapture && /Line\/|LIFF|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Messenger|Instagram|Threads|MicroMessenger/i.test(ua);
+  var isLine = /Line\/|LIFF/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  function getCleanUrl() {
     try {
       var u = new URL(location.href);
-      u.searchParams.set('openExternalBrowser', '1');
-      location.href = u.toString();
+      u.searchParams.delete('openExternalBrowser');
+      return u.toString();
     } catch (_) {
-      location.href = location.href + (location.search ? '&' : '?') + 'openExternalBrowser=1';
+      return location.href;
     }
   }
-  var isInApp = /Line\/|LIFF|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent || '');
-  var extBtn = document.getElementById('btn-open-external');
-  if (isInApp && extBtn) {
-    extBtn.classList.add('show');
-    extBtn.addEventListener('click', openExternalBrowser);
+
+  function copyShareUrl(targetBtn, successLabel) {
+    var url = getCleanUrl();
+    var done = function () {
+      if (targetBtn) targetBtn.textContent = successLabel;
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {
+        fallbackCopy(url, done);
+      });
+    } else {
+      fallbackCopy(url, done);
+    }
   }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onDone();
+    } catch (_) {}
+  }
+
+  function triggerOpenExternal() {
+    var cleanUrl = getCleanUrl();
+    if (isLine) {
+      try {
+        var u = new URL(cleanUrl);
+        u.searchParams.set('openExternalBrowser', '1');
+        location.href = u.toString();
+      } catch (_) {
+        location.href = cleanUrl + (cleanUrl.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+      }
+      return;
+    }
+    if (isAndroid) {
+      try {
+        var parsed = new URL(cleanUrl);
+        location.href = 'intent://' + parsed.host + parsed.pathname + parsed.search + parsed.hash +
+          '#Intent;scheme=' + parsed.protocol.replace(':', '') +
+          ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(cleanUrl) + ';end';
+      } catch (_) {
+        copyShareUrl(btnInAppPrimary, '✅ 已複製網址！請貼到 Chrome 開啟');
+      }
+      return;
+    }
+    copyShareUrl(btnInAppPrimary, '✅ 已複製網址！請貼到 Safari 開啟');
+  }
+
   var lostBanner = document.getElementById('webgl-lost-banner');
   window.addEventListener('papercraft:contextlost', function () {
     if (lostBanner) lostBanner.classList.add('show');
   });
-  document.getElementById('lost-open-ext')?.addEventListener('click', openExternalBrowser);
+  document.getElementById('lost-open-ext')?.addEventListener('click', triggerOpenExternal);
   document.getElementById('lost-reload')?.addEventListener('click', function () { location.reload(); });
+
+  if (isInApp && splashNormal && splashInApp) {
+    splashNormal.style.display = 'none';
+    splashInApp.classList.add('show');
+
+    if (isLine) {
+      if (btnInAppPrimary) btnInAppPrimary.textContent = '🌐 一鍵以預設瀏覽器開啟';
+    } else if (isAndroid) {
+      if (btnInAppPrimary) btnInAppPrimary.textContent = '🌐 一鍵以 Chrome 開啟';
+    } else {
+      if (iosSteps) iosSteps.classList.add('show');
+      if (btnInAppPrimary) btnInAppPrimary.textContent = isIOS
+        ? '📋 一鍵複製網址（貼到 Safari 開啟）'
+        : '📋 一鍵複製網址（貼到預設瀏覽器開啟）';
+      if (btnInAppCopy) btnInAppCopy.style.display = 'none';
+    }
+
+    btnInAppPrimary?.addEventListener('click', triggerOpenExternal);
+    btnInAppCopy?.addEventListener('click', function () {
+      copyShareUrl(btnInAppCopy, '✅ 已複製！可貼到 Chrome / Safari');
+    });
+    btnInAppContinue?.addEventListener('click', function () {
+      splashInApp.classList.remove('show');
+      splashNormal.style.display = 'block';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在摺疊輕量版紙雕場景…';
+      }
+      load3DScene();
+    });
+  } else {
+    load3DScene();
+  }
 })();
 </script>
-<script type="module" src="./src/scene.js"></script>
 </body>
 </html>
