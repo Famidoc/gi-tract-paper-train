@@ -44,7 +44,8 @@
 
   /* 錄影模式隱藏 HTML 互動元件，保留 WebGL 場景、集章護照 HUD 與 Footer */
   html.is-capture #ui-root,
-  html.is-capture #splash-overlay {
+  html.is-capture #splash-overlay,
+  html.is-capture #webgl-lost-banner {
     display: none !important;
   }
 
@@ -142,6 +143,59 @@
     color: var(--muted);
     letter-spacing: 0.03em;
   }
+  .ext-btn {
+    display: none;
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 1.5px solid rgba(84, 180, 235, 0.7);
+    background: #eef9ff;
+    color: #20638c;
+    border-radius: 12px;
+    padding: 9px 16px;
+    margin-top: 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ext-btn.show { display: inline-block; }
+  #webgl-lost-banner {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(253, 245, 230, 0.92);
+    backdrop-filter: blur(4px);
+  }
+  #webgl-lost-banner.show { display: flex; }
+  .lost-card {
+    max-width: 380px;
+    padding: 24px 22px;
+    border-radius: 20px;
+    background: var(--paper);
+    border: 2px dashed rgba(255, 107, 107, 0.65);
+    box-shadow: 0 16px 36px rgba(53, 40, 61, 0.22);
+    text-align: center;
+  }
+  .lost-card h3 { margin: 0 0 8px; font-size: 18px; }
+  .lost-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .lost-actions { display: flex; flex-direction: column; gap: 8px; }
+  .lost-actions button {
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lost-btn-primary { background: #54b4eb; color: #ffffff; }
+  .lost-btn-secondary { background: var(--paper-deep); color: var(--ink); }
   #splash-notice {
     display: none;
     position: relative;
@@ -367,7 +421,19 @@
     <p>跟著「張醫師紙偶車長」駕駛糖果積木小火車，搭配輕快的玩具交響配樂，從口腔出發收集七大消化道紀念郵戳，探索食物變身營養的快樂旅程！<br><small>（拖曳畫面可微調視角・點擊站名可跳轉並查看消化小百科）</small></p>
     <div id="splash-notice" role="alert"></div>
     <button id="btn-start-journey" class="start-btn" disabled>⏳ 正在摺疊陽光紙雕玩具箱…</button>
+    <div><button id="btn-open-external" class="ext-btn" type="button">🌐 改用手機預設瀏覽器開啟（最高畫質）</button></div>
     <div class="splash-footer">@2026 by Famidoc Chang &amp; Antigravity</div>
+  </div>
+</div>
+
+<div id="webgl-lost-banner" role="dialog" aria-live="assertive">
+  <div class="lost-card">
+    <h3>🚂 內建瀏覽器記憶體不足</h3>
+    <p>App 內建瀏覽器限制了 3D 繪圖記憶體。建議點下方按鈕改用手機預設瀏覽器（Chrome / Safari）開啟，即可流暢享受最高畫質與音樂！</p>
+    <div class="lost-actions">
+      <button id="lost-open-ext" class="lost-btn-primary" type="button">🌐 改用預設瀏覽器開啟</button>
+      <button id="lost-reload" class="lost-btn-secondary" type="button">↻ 重新載入畫面</button>
+    </div>
   </div>
 </div>
 
@@ -422,6 +488,28 @@
     var msg = e && e.reason ? (e.reason.message || String(e.reason)) : '模組載入失敗';
     showNotice('<strong>3D 模組載入失敗：</strong><br>' + msg);
   });
+
+  function openExternalBrowser() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('openExternalBrowser', '1');
+      location.href = u.toString();
+    } catch (_) {
+      location.href = location.href + (location.search ? '&' : '?') + 'openExternalBrowser=1';
+    }
+  }
+  var isInApp = /Line\/|LIFF|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent || '');
+  var extBtn = document.getElementById('btn-open-external');
+  if (isInApp && extBtn) {
+    extBtn.classList.add('show');
+    extBtn.addEventListener('click', openExternalBrowser);
+  }
+  var lostBanner = document.getElementById('webgl-lost-banner');
+  window.addEventListener('papercraft:contextlost', function () {
+    if (lostBanner) lostBanner.classList.add('show');
+  });
+  document.getElementById('lost-open-ext')?.addEventListener('click', openExternalBrowser);
+  document.getElementById('lost-reload')?.addEventListener('click', function () { location.reload(); });
 })();
 </script>
 <script type="module" src="./src/scene.js"></script>

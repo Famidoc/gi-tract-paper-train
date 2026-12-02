@@ -296,15 +296,11 @@ function buildMusicBus(ctx, dest, opts = {}) {
   const wet = opts.wet ?? DEFAULTS.wet;
   const reverbDuration = opts.reverbDuration ?? DEFAULTS.reverbDuration;
   const seed = opts.seed ?? DEFAULTS.seed;
+  const lightweight = !!opts.lightweight;
 
   const bus = ctx.createGain();
   const dryG = ctx.createGain();
-  dryG.gain.value = dry;
-  const wetG = ctx.createGain();
-  wetG.gain.value = wet;
-  const conv = ctx.createConvolver();
-  conv.normalize = false;
-  conv.buffer = makeToyboxHallIR(ctx, { duration: reverbDuration, seed });
+  dryG.gain.value = lightweight ? 1.0 : dry;
 
   const pre = ctx.createGain();
   pre.gain.value = 0.52;
@@ -325,10 +321,17 @@ function buildMusicBus(ctx, dest, opts = {}) {
   master.gain.value = gain;
 
   bus.connect(dryG);
-  bus.connect(conv);
-  conv.connect(wetG);
   dryG.connect(pre);
-  wetG.connect(pre);
+  if (!lightweight) {
+    const wetG = ctx.createGain();
+    wetG.gain.value = wet;
+    const conv = ctx.createConvolver();
+    conv.normalize = false;
+    conv.buffer = makeToyboxHallIR(ctx, { duration: reverbDuration, seed });
+    bus.connect(conv);
+    conv.connect(wetG);
+    wetG.connect(pre);
+  }
   pre.connect(shaper);
   shaper.connect(duck);
   duck.connect(master);
@@ -478,55 +481,65 @@ export class ToyboxMusicPlayer {
   }
 
   unlock(sharedCtx = null) {
-    if (!this.ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      this.ctx = sharedCtx || (() => {
-        try { return new AC({ sampleRate: 48000 }); } catch { return new AC(); }
-      })();
-      this.chain = buildMusicBus(this.ctx, this.ctx.destination, this.score);
-      if (this.muted) this.chain.master.gain.value = 0;
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        this.ctx = sharedCtx || (() => {
+          try { return new AC({ sampleRate: 48000 }); } catch { return new AC(); }
+        })();
+        this.chain = buildMusicBus(this.ctx, this.ctx.destination, this.score);
+        if (this.muted) this.chain.master.gain.value = 0;
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume()?.catch?.(() => {});
+      return this.ctx;
+    } catch {
+      return null;
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
-    return this.ctx;
   }
 
   start() {
     if (this.running || !this.score.bars?.length) return;
-    this.unlock();
-    this.running = true;
-    const { ctx, score } = this;
-    const g = this.chain.master.gain;
-    g.cancelScheduledValues(ctx.currentTime);
-    g.setTargetAtTime(this.muted ? 0 : score.gain, ctx.currentTime, 0.05);
+    try {
+      const ctx = this.unlock();
+      if (!ctx || !this.chain) return;
+      this.running = true;
+      const { score } = this;
+      const g = this.chain.master.gain;
+      g.cancelScheduledValues(ctx.currentTime);
+      g.setTargetAtTime(this.muted ? 0 : score.gain, ctx.currentTime, 0.05);
 
-    this.barIdx = 0;
-    this.nextBarAt = ctx.currentTime + 0.12;
-    const swingAmt = score.swing ?? DEFAULTS.swing;
+      this.barIdx = 0;
+      this.nextBarAt = ctx.currentTime + 0.12;
+      const swingAmt = score.swing ?? DEFAULTS.swing;
 
-    const tick = () => {
-      if (!this.running) return;
-      const beatSec = tempo(score);
-      const now = ctx.currentTime;
-      if (this.nextBarAt < now) this.nextBarAt = now + 0.05;
-      while (this.nextBarAt < now + 1.4) {
-        const bar = score.bars[this.barIdx % score.bars.length];
-        scheduleBarEvents(
-          ctx,
-          this.chain.bus,
-          bar,
-          this.nextBarAt,
-          beatSec,
-          swingAmt,
-          this._rng,
-          Infinity,
-          (score.seed ?? 2026) + this.barIdx * 31,
-        );
-        this.nextBarAt += barBeats(bar) * beatSec;
-        this.barIdx++;
-      }
-      this._timer = setTimeout(tick, 320);
-    };
-    tick();
+      const tick = () => {
+        if (!this.running) return;
+        const beatSec = tempo(score);
+        const now = ctx.currentTime;
+        if (this.nextBarAt < now) this.nextBarAt = now + 0.05;
+        while (this.nextBarAt < now + 1.4) {
+          const bar = score.bars[this.barIdx % score.bars.length];
+          scheduleBarEvents(
+            ctx,
+            this.chain.bus,
+            bar,
+            this.nextBarAt,
+            beatSec,
+            swingAmt,
+            this._rng,
+            Infinity,
+            (score.seed ?? 2026) + this.barIdx * 31,
+          );
+          this.nextBarAt += barBeats(bar) * beatSec;
+          this.barIdx++;
+        }
+        this._timer = setTimeout(tick, 320);
+      };
+      tick();
+    } catch {
+      this.running = false;
+    }
   }
 
   stop() {

@@ -417,20 +417,24 @@ export async function renderAmbientOffline(durationSec, sampleRate = 48000, from
 
 /** 互動網頁版音訊控制器 */
 export function createLiveAudio(H) {
-  const player = new ToyboxMusicPlayer(SCORE);
+  const player = new ToyboxMusicPlayer(H.flags?.INAPP ? { ...SCORE, lightweight: true } : SCORE);
   let muted = false;
   let started = false;
   let wheelAcc = 0;
   let lastStationSoundId = -1;
 
   function unlockAndStart() {
-    H.unlockSound();
-    const ctx = player.unlock();
-    if (!started) {
-      started = true;
-      player.start();
+    try {
+      H.unlockSound();
+      const ctx = player.unlock();
+      if (!started && ctx) {
+        started = true;
+        player.start();
+      }
+      return ctx;
+    } catch {
+      return null;
     }
-    return ctx;
   }
 
   function setMuted(m) {
@@ -440,7 +444,7 @@ export function createLiveAudio(H) {
   }
 
   function playStationCue(station) {
-    if (muted || !player.ctx || player.ctx.state !== 'running') return;
+    if (muted || !player.ctx || !player.chain || player.ctx.state !== 'running') return;
     if (station.id === lastStationSoundId) return;
     lastStationSoundId = station.id;
     const now = player.ctx.currentTime + 0.02;
@@ -466,7 +470,7 @@ export function createLiveAudio(H) {
   }
 
   function stepLive(dt, moving, currentStation) {
-    if (muted || !player.ctx || player.ctx.state !== 'running') return;
+    if (muted || !player.ctx || !player.chain || player.ctx.state !== 'running') return;
     const beat = 60 / SCORE.bpm;
     if (moving) {
       wheelAcc += dt;

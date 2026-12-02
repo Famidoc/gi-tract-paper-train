@@ -909,17 +909,36 @@ export function buildAllStations(H, registerPopup) {
   };
   const r = makeRng(777);
 
-  // 通用馬卡龍十字插片小裝飾（圓點／條紋樹叢）
+  const midPalette = ['#ffadc2', '#99e2ff', '#ffe28a', '#98ebd2', '#ffc7a3', '#c8b6ff'];
+
+  // 預印共用樹叢貼圖池（6 色 × 2 花紋 = 12 組），大幅減少行動端 GPU 貼圖數量
+  const bioDecorPool = [];
+  for (let ci = 0; ci < midPalette.length; ci++) {
+    for (let si = 0; si < 2; si++) {
+      const h0 = 2.8;
+      const w0 = h0 * 0.72;
+      const pts0 = P2.roughen(P2.shape.mound(r, { w: w0, h: h0, lobes: 6, depth: 0.28 }), r);
+      const useStripe = si === 1;
+      const materials = H.printed(pts0, paintPaperBase(midPalette[ci], { polka: !useStripe, stripes: useStripe }), {
+        res: 0.85,
+        cross: true,
+      });
+      bioDecorPool.push({ pts: pts0, materials, col: midPalette[ci] });
+    }
+  }
+
+  // 通用馬卡龍十字插片小裝飾（共用貼圖池＋縮放變體）
   function addBioDecor(x, z, col, h = 2.6, sway = 0.5) {
-    const w = h * 0.72;
-    const pts = P2.roughen(P2.shape.mound(r, { w, h, lobes: 6, depth: 0.28 }), r);
-    const useStripe = r() < 0.35;
-    return registerPopup(pts, paintPaperBase(col, { polka: !useStripe, stripes: useStripe }), {
+    const ci = midPalette.indexOf(col);
+    const poolIdx = ci >= 0 ? ci * 2 + (r() < 0.35 ? 1 : 0) : Math.floor(r() * bioDecorPool.length);
+    const variant = bioDecorPool[poolIdx];
+    return registerPopup(variant.pts, null, {
       x,
       z,
+      scale: h / 2.8,
       cross: 'full',
       sway,
-      res: 0.85,
+      materials: variant.materials,
       triggerX: x,
     });
   }
@@ -1575,8 +1594,19 @@ export function buildAllStations(H, registerPopup) {
     }
   }
 
-  // --- 沿途背景、中景與近景前景馬卡龍玩具箱樹叢 ---
-  const midPalette = ['#ffadc2', '#99e2ff', '#ffe28a', '#98ebd2', '#ffc7a3', '#c8b6ff'];
+  // --- 沿途背景、中景與近景前景馬卡龍玩具箱樹叢（預印共用貼圖池） ---
+  const shrubPool = midPalette.map((col, idx) => {
+    const pts0 = P2.roughen(P2.shape.mound(r, { w: 2.8, h: 1.5, lobes: 6, depth: 0.22 }), r);
+    const materials = H.printed(pts0, paintPaperBase(col, { polka: true, stripes: idx % 2 === 1 }), { res: 0.85 });
+    return { pts: pts0, materials };
+  });
+  const nearColors = ['#ffa6ba', '#ffd573', '#ffb394', '#7ae3cb'];
+  const nearPool = nearColors.map((col) => {
+    const pts0 = P2.roughen(P2.shape.mound(r, { w: 5.2, h: 3.6, lobes: 6, depth: 0.25 }), r);
+    const materials = H.printed(pts0, paintPaperBase(col, { polka: true }), { res: 0.7 });
+    return { pts: pts0, materials };
+  });
+
   for (let x = -114; x <= 114; x += 5.4) {
     const tz = trackZ(x);
     const farZ = tz - 14.5 - r() * 7.5;
@@ -1589,29 +1619,29 @@ export function buildAllStations(H, registerPopup) {
     }
     if (r() < 0.72) {
       const southZ = tz + 3.1 + r() * 2.4;
-      const shrubPts = P2.roughen(P2.shape.mound(r, { w: 2.3 + r() * 1.2, h: 1.2 + r() * 0.65, lobes: 6, depth: 0.22 }), r);
-      registerPopup(shrubPts, paintPaperBase(midPalette[Math.floor(r() * midPalette.length)], { polka: true, stripes: r() < 0.4 }), {
+      const sv = shrubPool[Math.floor(r() * shrubPool.length)];
+      registerPopup(sv.pts, null, {
         x: x + (r() - 0.5) * 1.8,
         z: southZ,
+        scale: 0.82 + r() * 0.42,
         yaw: (r() - 0.5) * 0.35,
         sway: 0.55,
-        res: 0.85,
+        materials: sv.materials,
         triggerX: x,
         silent: true,
       });
     }
 
     const nearZ = tz + 7.2 + r() * 6.5;
-    const nearCol = x < -42 ? '#ffa6ba' : x < 0 ? '#ffd573' : x < 42 ? '#ffb394' : '#7ae3cb';
-    const nearW = 4.2 + r() * 2.2;
-    const nearH = 2.8 + r() * 1.8;
-    const nearPts = P2.roughen(P2.shape.mound(r, { w: nearW, h: nearH, lobes: 6, depth: 0.25 }), r);
-    registerPopup(nearPts, paintPaperBase(nearCol, { polka: true }), {
+    const nearIdx = x < -42 ? 0 : x < 0 ? 1 : x < 42 ? 2 : 3;
+    const nv = nearPool[nearIdx];
+    registerPopup(nv.pts, null, {
       x: x + (r() - 0.5) * 2.5,
       z: nearZ,
+      scale: 0.82 + r() * 0.42,
       yaw: (r() - 0.5) * 0.3,
       sway: 0.45,
-      res: 0.7,
+      materials: nv.materials,
       triggerX: x,
       silent: true,
     });
