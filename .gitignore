@@ -1,0 +1,6 @@
+dist/
+frames/
+*.mp4
+*.wav
+.DS_Store
+Thumbs.db
