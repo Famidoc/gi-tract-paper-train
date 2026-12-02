@@ -890,8 +890,14 @@ if (!IS_CAPTURE) {
     factOpen = open;
     factCard.classList.toggle('open', open);
     btnFact?.classList.toggle('active', open);
-    if (open) renderFact(currentStation);
+    if (open) {
+      lastFactStationId = currentStation?.id ?? -1;
+      renderFact(currentStation);
+    }
   }
+
+  // 網頁版預設開啟「消化小百科」資訊欄
+  setFactOpen(true);
 
   function jumpToTime(sec) {
     audio.unlockAndStart();
