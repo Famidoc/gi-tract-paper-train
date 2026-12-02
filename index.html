@@ -170,11 +170,11 @@
     top: 20px;
     right: 20px;
     z-index: 20;
-    width: min(355px, calc(100vw - 40px));
+    width: min(440px, calc(100vw - 40px));
     background: var(--paper);
     border: 2px dashed rgba(139, 147, 201, 0.65);
-    border-radius: 18px;
-    padding: 16px 18px;
+    border-radius: 20px;
+    padding: 20px 22px;
     box-shadow: 0 14px 30px rgba(53, 40, 61, 0.2);
     transform: translateY(-12px);
     opacity: 0;
@@ -190,16 +190,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
   #fact-badge {
     display: inline-block;
-    padding: 4px 11px;
+    padding: 5px 13px;
     border-radius: 999px;
     background: var(--accent);
     color: #ffffff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
   }
   #fact-close {
@@ -207,32 +207,33 @@
     border: none;
     background: rgba(53, 40, 61, 0.08);
     color: var(--ink);
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     cursor: pointer;
+    font-size: 15px;
     font-weight: 700;
   }
   #fact-title {
-    margin: 0 0 6px;
-    font-size: 15px;
+    margin: 0 0 8px;
+    font-size: 19px;
     font-weight: 900;
     line-height: 1.4;
   }
   #fact-body {
-    margin: 0 0 10px;
-    font-size: 13px;
-    line-height: 1.65;
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.7;
     color: #4f405c;
   }
   #fact-tip {
     margin: 0;
-    padding: 9px 11px;
+    padding: 11px 13px;
     background: var(--paper-deep);
     border-left: 4px solid var(--gold);
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 1.5;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.6;
     color: var(--ink);
   }
 
@@ -240,24 +241,24 @@
   .bottom-dock {
     position: fixed;
     left: 50%;
-    bottom: 54px;
+    bottom: 56px;
     transform: translateX(-50%);
     z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     max-width: calc(100vw - 24px);
   }
   .station-nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 5px;
-    padding: 6px 9px;
+    gap: 7px;
+    padding: 8px 11px;
     background: rgba(255, 253, 247, 0.94);
     border: 2px dashed rgba(139, 147, 201, 0.6);
-    border-radius: 15px;
+    border-radius: 16px;
     box-shadow: 0 8px 22px rgba(53, 40, 61, 0.16);
   }
   .st-btn {
@@ -265,22 +266,26 @@
     border: 1.5px solid rgba(53, 40, 61, 0.12);
     background: #ffffff;
     color: var(--ink);
-    border-radius: 10px;
-    padding: 5px 10px;
+    border-radius: 11px;
+    padding: 7px 13px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
+    outline: none;
     transition: all 0.15s ease;
   }
   .st-btn .st-num {
-    font-size: 10px;
-    opacity: 0.65;
+    font-size: 12px;
+    opacity: 0.68;
   }
   .st-btn:hover { background: var(--paper-deep); transform: translateY(-1px); }
+  .st-btn:focus-visible, .ctrl-btn:focus-visible, #fact-close:focus-visible {
+    box-shadow: 0 0 0 2.5px rgba(84, 180, 235, 0.75);
+  }
   .st-btn.active {
     background: var(--ink);
     color: #ffffff;
@@ -292,8 +297,8 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    padding: 6px 13px;
+    gap: 8px;
+    padding: 7px 16px;
     background: rgba(255, 253, 247, 0.95);
     border: 2px solid rgba(53, 40, 61, 0.16);
     border-radius: 999px;
@@ -304,22 +309,38 @@
     border: none;
     background: transparent;
     color: var(--ink);
-    padding: 5px 10px;
+    padding: 7px 13px;
     border-radius: 999px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
+    outline: none;
   }
   .ctrl-btn:hover, .ctrl-btn.active {
     background: rgba(84, 180, 235, 0.16);
   }
   .time-pill {
-    font-size: 12px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--muted);
-    padding: 0 6px;
+    padding: 0 8px;
     font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 720px) {
+    #fact-card {
+      top: 12px;
+      right: 12px;
+      width: calc(100vw - 24px);
+      padding: 16px 18px;
+    }
+    #fact-title { font-size: 17px; }
+    #fact-body { font-size: 14.5px; }
+    #fact-tip { font-size: 13.5px; }
+    .bottom-dock { bottom: 52px; }
+    .st-btn { font-size: 13px; padding: 5px 10px; }
+    .ctrl-btn { font-size: 13px; padding: 5px 10px; }
+    .time-pill { font-size: 12.5px; }
   }
 </style>
 <script type="importmap">
