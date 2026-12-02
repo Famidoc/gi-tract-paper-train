@@ -1,18 +1,18 @@
 /*
-PAPER SPEC — 食物進入腸胃道的小火車（The Digestion Express）
-BRIEF      台灣醫學科普立體書長卷；一鏡到底由左向右橫推，呈現食物搭火車經過消化道 7 大關卡的溫馨旅程。
-SUBJECT    復古蒸汽小火車載著吐司飯糰、太陽蛋小魚與蔬果，穿越口腔、食道、胃、十二指腸、小腸、大腸到健康終點。
-STOCK      暖奶油棉紙底板 + 粉彩厚卡紙（1.5-3% 厚度），柔和紙纖維與內陰影，極致霧面無塑膠反光。
-PALETTE    ground #e8dcc4, warm #e2ceb0, ink #3a2416, shadowTint #9c5c32, haze #e5d4b6 + 七大分區溫潤粉彩色票。
-LIGHT      右側偏前低角度暖黃主光（方位 ~50°、仰角 ~46°）＋ 1/3 正面柔光 ＋ 暖琥珀陰影（非死灰）。
-LENS       FOV 25°、俯角 46°、距離 54；中央 36-45% 銳利焦段、上下緣柔和移軸模糊、最下緣前景微距壓邊。
-FORMAT     1920x1080 (16:9) 互動網頁版 + 24fps 帶音軌 MP4 影片（支援 ?capture 隱藏 HTML 控制列）。
-GROUND     蜿蜒 S 型雙軌紙鐵道 + 7 區撕紙毛邊彩紙底塊 + 胃液暖池與小腸微血管紋理，四邊無限延伸不見天際線。
-LAYOUT     列車行進中下焦點線，站點主地標與中文立體站牌座落中景銳利帶，遠景小丘與近景大型虛化前景夾道包圍。
-MOTION     列車沿 glideSchedule 72 秒平滑推進；前方地標依列車距離透過 hinge 摺線 0°->90° 春彈立起；含咀嚼、蠕動、齒輪、風車與搖擺動畫。
-LIFE       紙雕火車蒸氣雲、微觀消化酶/營養金星浮塵、溫柔飄落紙片。
+PAPER SPEC — 食物進入腸胃道的小火車（v3.0 張醫師專屬：陽光繪本玩具箱風格）
+BRIEF      台灣醫學科普立體書長卷；明亮清朗的日系和紙與馬卡龍玩具箱美學，一鏡到底呈現食物穿越消化道 7 大關卡的歡樂旅程。
+SUBJECT    糖果積木蒸汽火車載著微笑食物，由品牌 IP「張醫師紙偶車長」領航，穿越口腔、食道、胃、十二指腸、小腸、大腸到健康終點。
+STOCK      陽光暖白棉紙底板 + 圓點/條紋/手縫虛線/和紙膠帶卡紙（1.5-3% 厚度），保持極致霧面與細緻紙纖維。
+PALETTE    ground #fdf5e6, ink #35283d, shadowTint #8b93c9, haze #edf4fc + 七大分區糖果馬卡龍色票。
+LIGHT      清朗晨間工作室日光（方位 ~50°、仰角 ~46°）＋ 柔和天空補光 ＋ 清透薰衣草藍陰影。
+LENS       FOV 25°、俯角 46°、距離 53（進站核心互動微推近至 ~47.8）；中央銳利焦段、上下緣柔和移軸模糊。
+FORMAT     1920x1080 (16:9) 互動網頁版 + 24fps 帶音軌 MP4 影片（全版本右下/正下方皆含 @2026 by Famidoc Chang & Antigravity footer）。
+GROUND     蜿蜒 S 型雙軌紙鐵道 + 7 區馬卡龍撕紙色塊 + 交界斜貼和紙膠帶 + 鐵道手縫虛線邊飾。
+LAYOUT     列車行進中下焦點線，張醫師紙偶車長揮手領航，擬人化器官地標與立體站牌座落中景銳利帶。
+MOTION     列車沿 glideSchedule 72 秒平滑推進；前方地標依距離 hinge 春彈立起；含咀嚼、蠕動、齒輪、風車與揮手動畫。
+LIFE       白紙蒸氣雲、彩色糖果微光粉塵、繽紛和紙花瓣飄落。
 TYPES      crossCard、boxFold、prismFold、layeredCard、holes 拱門與高解析印刷立體站牌。
-SOUND      溫暖 Felt-Piano 繪本主旋律領銜，搭配低頻汽笛、紙輪節奏、胃酸暖泡與稀疏低頻紙張翻摺聲。
+SOUND      112 BPM C 大調陽光玩具交響樂（馬林巴木琴＋烏克麗麗＋撥弦低音＋鐘琴）搭配活潑木質玩具擬聲音效。
 */
 
 import * as THREE from 'three';
@@ -42,23 +42,23 @@ import { createLiveAudio } from './audio.js';
 const Q = new URLSearchParams(location.search);
 const IS_CAPTURE = Q.has('capture');
 
-// ---- 1. 初始化 Harness（關閉自動展開與隨機點擊折疊，改由列車行程觸發 Pop-up！） ----
+// ---- 1. 初始化 Harness（陽光繪本玩具箱：清朗晨光與通透色彩） ----
 const H = createHarness({
   bounds: { x0: -146, x1: 146, z0: -68, z1: 42 },
   ground: PALETTE.ground,
-  stock: '#f8f1e4',
+  stock: '#faf4e6',
   autoOpen: false,
   roam: true,
   crossTurn: 26,
-  view: { pitch: 46, dist: 54, fov: 25, target: [TRAIN_X_START, 1.5, trackZ(TRAIN_X_START) - 5.2] },
+  view: { pitch: 46, dist: 53, fov: 25, target: [TRAIN_X_START, 1.5, trackZ(TRAIN_X_START) - 5.2] },
   light: {
-    key: '#ffe0b8',
-    keyIntensity: 3.05,
+    key: '#fff4e4',
+    keyIntensity: 2.55,
     keyDir: [-0.72, 0.92, 0.56],
-    fill: '#f5e2c9',
-    fillIntensity: 0.88,
-    sky: '#fff2de',
-    ground: '#bca17d',
+    fill: '#ddeaff',
+    fillIntensity: 0.92,
+    sky: '#eef6ff',
+    ground: '#e6cdb8',
     leak: PALETTE.shadowTint,
     shadowExtent: 56,
     distance: 112,
@@ -68,34 +68,34 @@ const H = createHarness({
   },
   lens: {
     haze: PALETTE.haze,
-    hazeStart: 36,
-    hazeEnd: 98,
-    hazeAmount: 0.28,
+    hazeStart: 38,
+    hazeEnd: 102,
+    hazeAmount: 0.22,
     focusBand: 0.34,
     ramp: 0.28,
-    maxBlur: 16,
-    saturation: 1.0,
-    exposure: 0.79,
-    contrast: 1.18,
-    vignette: 0.04,
+    maxBlur: 15,
+    saturation: 1.18,
+    exposure: 0.73,
+    contrast: 1.14,
+    vignette: 0.03,
   },
 });
 
-// ---- 2. 印製橫跨全消化道的 S 型紙雕底板 ----
+// ---- 2. 印製和紙拼貼 ＋ 彩色和紙膠帶 ＋ 手縫虛線 S 型紙雕底板 ----
 H.printGround(({ g, ppu, X, Z, rnd, washes, torn, bandOf, line }) => {
-  washes([PALETTE.groundWarm, PALETTE.groundCool, '#dfd2b8']);
+  washes([PALETTE.groundWarm, PALETTE.groundCool, '#fff5dc']);
 
-  // 各站區域撕紙背景色塊（邊緣帶白色撕紙毛邊，創造自然區域轉折）
-  const zoneSpecs = [
-    [-112, -70, -24, 18, '#f0d4ce'],   // 口腔粉暖
-    [-72, -42, -22, 16, '#edd0c6'],    // 食道珊瑚粉
-    [-44, -14, -24, 17, '#f0d3b6'],    // 胃部暖橘
-    [-16, 14, -24, 17, '#eedcb0'],     // 十二指腸金黃
-    [12, 44, -25, 18, '#f2d8c3'],      // 小腸蜜桃平原
-    [42, 72, -24, 17, '#cfe0d8'],      // 大腸薄荷青
-    [70, 118, -24, 18, '#efe1b6'],     // 終點暖陽金
+  // 各站馬卡龍撕紙背景色塊
+  const zoneRanges = [
+    [-112, -70, -24, 18, STATIONS[0].zoneTint],
+    [-72, -42, -22, 16, STATIONS[1].zoneTint],
+    [-44, -14, -24, 17, STATIONS[2].zoneTint],
+    [-16, 14, -24, 17, STATIONS[3].zoneTint],
+    [12, 44, -25, 18, STATIONS[4].zoneTint],
+    [42, 72, -24, 17, STATIONS[5].zoneTint],
+    [70, 118, -24, 18, STATIONS[6].zoneTint],
   ];
-  for (const [x0, x1, zOff0, zOff1, col] of zoneSpecs) {
+  for (const [x0, x1, zOff0, zOff1, col] of zoneRanges) {
     const midZ = trackZ((x0 + x1) * 0.5);
     torn(
       [
@@ -104,37 +104,80 @@ H.printGround(({ g, ppu, X, Z, rnd, washes, torn, bandOf, line }) => {
         [x1 - 1.2, midZ + zOff1],
         [x0 + 1.2, midZ + zOff1 - 1.5],
       ],
-      P2.rgba(col, 0.72),
+      P2.rgba(col, 0.78),
     );
   }
 
-  // 胃部半月形暖金胃液紙池
+  // 相鄰分區交界處斜貼半透明彩色和紙膠帶 (Washi Tape)
+  const boundaryXs = [-71, -43, -15, 13, 43, 71];
+  boundaryXs.forEach((bx, idx) => {
+    const bz = trackZ(bx) - 4.2 + (idx % 2) * 2.2;
+    const tapeCol = PALETTE.washiColors[idx % PALETTE.washiColors.length];
+    g.save();
+    g.translate(X(bx), Z(bz));
+    g.rotate((idx % 2 === 0 ? -1 : 1) * 0.34);
+    const tw = 9.5 * ppu;
+    const th = 2.0 * ppu;
+    g.fillStyle = P2.rgba(tapeCol, 0.42);
+    g.fillRect(-tw * 0.5, -th * 0.5, tw, th);
+    // 膠帶斜紋裝飾
+    g.strokeStyle = P2.rgba('#ffffff', 0.45);
+    g.lineWidth = Math.max(2, 0.16 * ppu);
+    for (let sx = -tw * 0.45; sx < tw * 0.45; sx += 0.9 * ppu) {
+      g.beginPath();
+      g.moveTo(sx, -th * 0.45);
+      g.lineTo(sx + 0.55 * ppu, th * 0.45);
+      g.stroke();
+    }
+    g.restore();
+  });
+
+  // 胃部半月形檸檬金胃液紙池
   const stZ = trackZ(-28);
   const poolPts = [];
   for (let i = 0; i < 24; i++) {
     const a = (i / 24) * Math.PI * 2;
     poolPts.push([-28 + Math.cos(a) * 6.8, stZ - 5.6 + Math.sin(a) * 2.4]);
   }
-  torn(poolPts, P2.rgba(PALETTE.acidGold, 0.45), 'rgba(255,248,230,0.75)');
+  torn(poolPts, P2.rgba(PALETTE.acidGold, 0.52), 'rgba(255,253,245,0.85)');
 
-  // 小腸微血管紅藍細紙帶紋理
-  for (const [col, dz] of [['#d26458', -3.6], ['#5d86a8', -4.3]]) {
+  // 小腸微血管紅藍糖果細紙帶紋理
+  for (const [col, dz] of [['#ff758f', -3.6], ['#54b4eb', -4.3]]) {
     const capPts = [];
     for (let x = 16; x <= 40; x += 1.5) {
       capPts.push([x, trackZ(x) + dz + Math.sin(x * 0.5) * 0.8]);
     }
-    line(capPts, 0.24, P2.rgba(col, 0.55));
+    line(capPts, 0.25, P2.rgba(col, 0.55));
   }
 
-  // 沿著 S 曲線鋪設紙鐵道路基（奶油色撕紙道碴帶）
+  // 沿著 S 曲線鋪設雲朵白和紙鐵道路基
   const railCenterPts = [];
   for (let x = -142; x <= 142; x += 2.0) {
     railCenterPts.push([x, trackZ(x)]);
   }
-  torn(bandOf(railCenterPts, 2.35), '#f4ead4', 'rgba(255,250,238,0.85)');
-  line(railCenterPts, 2.2, P2.rgba('#dfd0b3', 0.45));
+  torn(bandOf(railCenterPts, 2.4), '#fff9ec', 'rgba(255,255,255,0.9)');
+  line(railCenterPts, 2.2, P2.rgba('#ffe4c4', 0.45));
 
-  // 牛皮紙枕木
+  // 鐵道路基兩側可愛手縫虛線 (Stitching)
+  for (const edgeOff of [-2.05, 2.05]) {
+    g.save();
+    g.strokeStyle = P2.rgba('#8b93c9', 0.55);
+    g.lineWidth = Math.max(1.5, 0.14 * ppu);
+    g.setLineDash([0.75 * ppu, 0.5 * ppu]);
+    g.beginPath();
+    for (let x = -140; x <= 140; x += 1.5) {
+      const z = trackZ(x);
+      const ang = trackAngle(x);
+      const px = X(x + Math.sin(ang) * edgeOff);
+      const pz = Z(z + Math.cos(ang) * edgeOff);
+      if (x === -140) g.moveTo(px, pz);
+      else g.lineTo(px, pz);
+    }
+    g.stroke();
+    g.restore();
+  }
+
+  // 暖木玩具積木枕木
   for (let x = -140; x <= 140; x += 1.15) {
     const z = trackZ(x);
     const ang = trackAngle(x);
@@ -150,7 +193,7 @@ H.printGround(({ g, ppu, X, Z, rnd, washes, torn, bandOf, line }) => {
     );
   }
 
-  // 左右雙條鐵軌線
+  // 左右雙條晴藍灰鐵軌線
   for (const offset of [-0.92, 0.92]) {
     const railPts = [];
     for (let x = -142; x <= 142; x += 1.5) {
@@ -161,19 +204,20 @@ H.printGround(({ g, ppu, X, Z, rnd, washes, torn, bandOf, line }) => {
     line(railPts, 0.22, PALETTE.railSteel);
   }
 
-  // 地面細微手工筆觸點綴
+  // 地面撒上繽紛馬卡龍紙點點
   for (let i = 0; i < 650; i++) {
     const x = -138 + rnd() * 276;
     const z = -42 + rnd() * 72;
-    const rad = (0.06 + rnd() * 0.08) * ppu;
-    g.fillStyle = rnd() < 0.5 ? 'rgba(255,249,235,0.55)' : 'rgba(145,112,78,0.22)';
+    const rad = (0.06 + rnd() * 0.1) * ppu;
+    const dotCol = PALETTE.washiColors[Math.floor(rnd() * PALETTE.washiColors.length)];
+    g.fillStyle = rnd() < 0.45 ? 'rgba(255,255,255,0.68)' : P2.rgba(dotCol, 0.24);
     g.beginPath();
     g.arc(X(x), Z(z), rad, 0, Math.PI * 2);
     g.fill();
   }
 });
 
-// ---- 3. 組裝主角列車、7 大站點與 Pop-up 觸發清單 ----
+// ---- 3. 組裝主角列車、張醫師紙偶、7 大站點與 Pop-up 觸發清單 ----
 const popList = [];
 const registerPopup = makePopRegistrar(H, popList);
 const train = createDigestiveTrain(H);
@@ -182,7 +226,6 @@ H.scene.add(train.group);
 const anim = buildAllStations(H, registerPopup);
 const interactions = createOrganInteractions(H, anim.anchors);
 
-// 72 秒行程曲線（兩端留白，經過各站微幅放慢 12% 便於細賞地標）
 const progressCurve = glideSchedule({
   duration: DURATION,
   fps: 60,
@@ -201,7 +244,7 @@ const progressCurve = glideSchedule({
   ],
 });
 
-// ---- 4. 環境微生命（火車白紙蒸氣 ＋ 微觀飄浮粒子 ＋ 紙片花瓣） ----
+// ---- 4. 環境微生命（白紙蒸氣 ＋ 糖果粉塵 ＋ 彩色和紙花瓣） ----
 const life = createLife({
   scene: H.scene,
   camera: H.camera,
@@ -212,14 +255,30 @@ const life = createLife({
 });
 
 const steamSource = { object: train.loco, offset: [1.75, 3.45, 0] };
-life.puffs({ at: [steamSource], rate: 1.6, rise: 0.55, life: 3.4, size: [0.22, 0.42], color: '#fbf5e9' });
-life.motes({ count: 32, colors: ['#f2cf7e', '#e99e85', '#8ac4d0'], cut: 'disc', size: [0.05, 0.09], speed: [0.16, 0.38], height: [0.4, 2.8], rise: 0.12 });
-life.fallers({ count: 24, colors: ['#f7ecd8', '#f0b89e', '#b6d4c7'], cut: 'petal', size: [0.14, 0.22], fall: [0.45, 0.8], sway: 0.45, land: 5.5 });
+life.puffs({ at: [steamSource], rate: 1.65, rise: 0.58, life: 3.4, size: [0.22, 0.42], color: '#ffffff' });
+life.motes({
+  count: 34,
+  colors: ['#ffd166', '#ff8fa3', '#54b4eb', '#4fd1a5'],
+  cut: 'disc',
+  size: [0.055, 0.095],
+  speed: [0.16, 0.38],
+  height: [0.4, 2.8],
+  rise: 0.14,
+});
+life.fallers({
+  count: 26,
+  colors: ['#fffdf8', '#ffb3c6', '#a5f3d0', '#bae6fd', '#fde68a'],
+  cut: 'petal',
+  size: [0.14, 0.22],
+  fall: [0.45, 0.8],
+  sway: 0.48,
+  land: 5.5,
+});
 
-// ---- 5. WebGL 正交左上角中文紙質站牌 HUD（錄影時也 100% 清晰、且零 HTML 覆蓋以走 WebCodecs GPU 快速通道！） ----
+// ---- 5. WebGL 正交 HUD：左上角「旅遊集章護照明信片」＋ 底部「@2026 by Famidoc Chang & Antigravity」Footer ----
 function createWebGLStationHUD() {
-  const cw = 720;
-  const ch = 220;
+  const cw = 780;
+  const ch = 264;
   const canvas = document.createElement('canvas');
   canvas.width = cw;
   canvas.height = ch;
@@ -235,120 +294,384 @@ function createWebGLStationHUD() {
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
   hudScene.add(plane);
 
-  let renderedStationId = -1;
-  let lastProgressPct = -1;
+  // 底部全版本共用 Footer：@2026 by Famidoc Chang & Antigravity
+  const fw = 860;
+  const fh = 72;
+  const fCanvas = document.createElement('canvas');
+  fCanvas.width = fw;
+  fCanvas.height = fh;
+  const fCtx = fCanvas.getContext('2d');
+  const fTex = new THREE.CanvasTexture(fCanvas);
+  fTex.colorSpace = THREE.SRGBColorSpace;
+  fTex.minFilter = THREE.LinearFilter;
+  fTex.magFilter = THREE.LinearFilter;
+  const fMat = new THREE.MeshBasicMaterial({ map: fTex, transparent: true, depthTest: false, depthWrite: false });
+  const footerPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), fMat);
+  hudScene.add(footerPlane);
 
-  function drawCard(st, progressPct) {
+  (function drawFooter() {
+    fCtx.clearRect(0, 0, fw, fh);
+    const x = 14;
+    const y = 10;
+    const w = fw - 28;
+    const h = fh - 22;
+    const r = h * 0.5;
+
+    fCtx.save();
+    fCtx.shadowColor = 'rgba(53, 40, 61, 0.22)';
+    fCtx.shadowBlur = 10;
+    fCtx.shadowOffsetY = 3;
+    fCtx.fillStyle = 'rgba(255, 253, 248, 0.92)';
+    fCtx.beginPath();
+    fCtx.roundRect(x, y, w, h, r);
+    fCtx.fill();
+    fCtx.restore();
+
+    // 細手縫虛線邊框
+    fCtx.save();
+    fCtx.strokeStyle = 'rgba(139, 147, 201, 0.72)';
+    fCtx.lineWidth = 2;
+    fCtx.setLineDash([7, 5]);
+    fCtx.beginPath();
+    fCtx.roundRect(x + 4, y + 4, w - 8, h - 8, r - 4);
+    fCtx.stroke();
+    fCtx.restore();
+
+    // 兩側馬卡龍小點綴
+    fCtx.fillStyle = PALETTE.locoBody;
+    fCtx.beginPath();
+    fCtx.arc(x + 28, y + h * 0.5, 5.5, 0, Math.PI * 2);
+    fCtx.fill();
+    fCtx.fillStyle = PALETTE.locoSky;
+    fCtx.beginPath();
+    fCtx.arc(x + w - 28, y + h * 0.5, 5.5, 0, Math.PI * 2);
+    fCtx.fill();
+
+    fCtx.fillStyle = PALETTE.ink;
+    fCtx.font = '700 24px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    fCtx.textAlign = 'center';
+    fCtx.textBaseline = 'middle';
+    fCtx.fillText('@2026 by Famidoc Chang & Antigravity', fw * 0.5, y + h * 0.5 + 1);
+    fTex.needsUpdate = true;
+  })();
+
+  let renderedStationId = -1;
+  let lastAnimBucket = -1;
+  let stationEnteredAt = 0;
+  let lastTime = -1;
+
+  function drawStampIcon(cx, cy, icon, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (icon === 'tooth') {
+      ctx.beginPath();
+      ctx.moveTo(-14, -10);
+      ctx.quadraticCurveTo(-16, -20, -6, -18);
+      ctx.quadraticCurveTo(0, -14, 6, -18);
+      ctx.quadraticCurveTo(16, -20, 14, -10);
+      ctx.lineTo(10, 12);
+      ctx.quadraticCurveTo(5, 16, 2, 4);
+      ctx.quadraticCurveTo(0, 1, -2, 4);
+      ctx.quadraticCurveTo(-5, 16, -10, 12);
+      ctx.closePath();
+      ctx.stroke();
+    } else if (icon === 'wave') {
+      for (const oy of [-8, 2, 12]) {
+        ctx.beginPath();
+        ctx.moveTo(-16, oy);
+        ctx.bezierCurveTo(-8, oy - 7, 0, oy + 7, 16, oy);
+        ctx.stroke();
+      }
+    } else if (icon === 'boiler') {
+      ctx.beginPath();
+      ctx.roundRect(-14, -12, 28, 24, 9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-5, -1, 2.4, 0, Math.PI * 2);
+      ctx.arc(5, -1, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 2, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    } else if (icon === 'drops') {
+      for (const [dx, dy] of [[-9, 2], [9, 2], [0, -10]]) {
+        ctx.beginPath();
+        ctx.moveTo(dx, dy - 9);
+        ctx.quadraticCurveTo(dx + 8, dy + 2, dx, dy + 8);
+        ctx.quadraticCurveTo(dx - 8, dy + 2, dx, dy - 9);
+        ctx.stroke();
+      }
+    } else if (icon === 'star') {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+        const rad = i % 2 === 0 ? 17 : 8;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    } else if (icon === 'microbe') {
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-5, -3, 2.2, 0, Math.PI * 2);
+      ctx.arc(5, -3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 2, 5.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    } else {
+      // trophy
+      ctx.beginPath();
+      ctx.moveTo(-12, -13);
+      ctx.lineTo(12, -13);
+      ctx.lineTo(9, 2);
+      ctx.quadraticCurveTo(0, 9, -9, 2);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.lineTo(0, 14);
+      ctx.moveTo(-9, 14);
+      ctx.lineTo(9, 14);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCard(st, progressPct, stampAge) {
     ctx.clearRect(0, 0, cw, ch);
 
-    // 柔和紙張投影
+    const x = 16;
+    const y = 16;
+    const w = cw - 36;
+    const h = ch - 36;
+
+    // 郵票齒孔波浪外框路徑
+    const traceStampCard = () => {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 18);
+    };
+
+    // 陰影 ＋ 雲朵白明信片底板
     ctx.save();
-    ctx.shadowColor = 'rgba(58, 36, 22, 0.26)';
+    ctx.shadowColor = 'rgba(53, 40, 61, 0.22)';
     ctx.shadowBlur = 18;
     ctx.shadowOffsetX = 4;
     ctx.shadowOffsetY = 8;
-
-    // 圓角奶油紙底板
-    const x = 14, y = 12, w = cw - 32, h = ch - 30, r = 18;
-    ctx.fillStyle = '#faf2e1';
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.fillStyle = '#fffdf8';
+    traceStampCard();
     ctx.fill();
     ctx.restore();
 
-    // 細緻紙紋微點
-    const rng = makeRng(st.id * 97);
-    for (let i = 0; i < 180; i++) {
-      ctx.fillStyle = rng() < 0.5 ? 'rgba(130, 96, 60, 0.045)' : 'rgba(255, 255, 255, 0.22)';
-      ctx.fillRect(x + rng() * w, y + rng() * h, 2, 2);
-    }
-
-    // 頂部彩色站牌標籤條
+    // 郵票齒孔邊緣點綴（四邊等距小半圓）
     ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.fillStyle = P2.rgba(st.accent, 0.22);
+    for (let px = x + 22; px < x + w - 18; px += 20) {
+      ctx.beginPath();
+      ctx.arc(px, y + 3, 3.2, 0, Math.PI * 2);
+      ctx.arc(px, y + h - 3, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 裁切明信片內部
+    ctx.save();
+    traceStampCard();
     ctx.clip();
 
+    // 細緻紙紋微點
+    const rng = makeRng(st.id * 97);
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = rng() < 0.5 ? 'rgba(139, 147, 201, 0.06)' : 'rgba(255, 255, 255, 0.35)';
+      ctx.fillRect(x + rng() * w, y + rng() * h, 2.2, 2.2);
+    }
+
+    // 頂部糖果色標籤帶
     ctx.fillStyle = st.accent;
     ctx.fillRect(x, y, w, 48);
 
-    // 左側垂直紙書脊色條
+    // 標籤帶裝飾小圓點
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    for (let dx = 28; dx < w - 20; dx += 36) {
+      ctx.beginPath();
+      ctx.arc(x + dx, y + 24, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 左側垂直色條
     ctx.fillStyle = st.accent;
-    ctx.fillRect(x, y, 16, h);
+    ctx.fillRect(x, y, 14, h);
+
+    // 底部 7 站集章進度點
+    const dotY = y + h - 22;
+    const dotStartX = x + 36;
+    const dotStep = 38;
+    STATIONS.forEach((s, idx) => {
+      const dx = dotStartX + idx * dotStep;
+      const reached = s.id <= st.id;
+      const isCurrent = s.id === st.id;
+      ctx.beginPath();
+      ctx.arc(dx, dotY, isCurrent ? 10 : 7.5, 0, Math.PI * 2);
+      if (reached) {
+        ctx.fillStyle = s.accent;
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(dx, dotY, isCurrent ? 3.5 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(53, 40, 61, 0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(53, 40, 61, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    });
 
     // 進度條底槽與已走比例
-    ctx.fillStyle = 'rgba(58, 36, 22, 0.1)';
-    ctx.fillRect(x + 16, y + h - 8, w - 16, 8);
+    ctx.fillStyle = 'rgba(53, 40, 61, 0.08)';
+    ctx.fillRect(x + 14, y + h - 7, w - 14, 7);
     ctx.fillStyle = st.accent;
-    ctx.fillRect(x + 16, y + h - 8, (w - 16) * Math.max(0.03, progressPct), 8);
+    ctx.fillRect(x + 14, y + h - 7, (w - 14) * Math.max(0.03, progressPct), 7);
     ctx.restore();
 
-    // 細雙線墨框
-    ctx.strokeStyle = 'rgba(58, 36, 22, 0.55)';
-    ctx.lineWidth = 2.2;
+    // 手縫虛線內框
+    ctx.save();
+    ctx.strokeStyle = P2.rgba(st.accent, 0.65);
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 5]);
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.roundRect(x + 20, y + 54, w - 30, h - 68, 12);
+    ctx.stroke();
+    ctx.restore();
+
+    // 右上角斜貼半透明和紙膠帶
+    ctx.save();
+    ctx.translate(x + w - 46, y + 12);
+    ctx.rotate(0.45);
+    ctx.fillStyle = 'rgba(255, 209, 102, 0.85)';
+    ctx.fillRect(-46, -12, 92, 24);
+    ctx.restore();
+
+    // 頂部標籤文字
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`消化道特快車・集章護照   |   ${st.code}   •   ${st.en}`, x + 32, y + 25);
+
+    // 站名與副標
+    ctx.fillStyle = PALETTE.ink;
+    ctx.font = '900 52px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(st.name, x + 32, y + 100);
+
+    ctx.fillStyle = '#6c5b7b';
+    ctx.font = '700 24px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(st.sub, x + 32, y + 150);
+
+    // 右側「啪！」確定性蓋章動畫：雙環紀念郵戳
+    const uAnim = Math.min(1, Math.max(0, stampAge / 0.42));
+    const stampScale = uAnim < 1
+      ? 1 + 0.72 * Math.pow(1 - uAnim, 2) - 0.08 * Math.sin(uAnim * Math.PI * 2) * (1 - uAnim)
+      : 1;
+    const stampRot = -0.14 + (1 - uAnim) * 0.25;
+    const stampAlpha = uAnim < 0.2 ? 0.55 + (uAnim / 0.2) * 0.45 : 0.94;
+
+    ctx.save();
+    ctx.translate(x + w - 108, y + h * 0.57);
+    ctx.rotate(stampRot);
+    ctx.scale(stampScale, stampScale);
+    ctx.globalAlpha = stampAlpha;
+
+    // 郵戳外圓與內圓
+    ctx.fillStyle = P2.rgba(st.accent, 0.12);
+    ctx.beginPath();
+    ctx.arc(0, 0, 56, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = st.accent;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 56, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 文字內容
-    ctx.fillStyle = '#fff9ee';
-    ctx.font = '700 23px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 郵戳圖示＋短字章
+    drawStampIcon(0, -10, st.stampIcon, st.accent);
+    ctx.fillStyle = st.accent;
+    ctx.font = '900 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`消化道特快車   •   ${st.code}   •   ${st.en}`, x + 34, y + 25);
-
-    ctx.fillStyle = PALETTE.ink;
-    ctx.font = '900 54px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-    ctx.fillText(st.name, x + 34, y + 96);
-
-    ctx.fillStyle = '#6c4d35';
-    ctx.font = '700 25px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
-    ctx.fillText(st.sub, x + 34, y + 148);
+    ctx.fillText(st.stampText, 0, 29);
+    ctx.restore();
 
     tex.needsUpdate = true;
   }
 
   return {
-    update(st, progressPct) {
-      const pctQuant = Math.round(progressPct * 120);
-      if (st.id !== renderedStationId || pctQuant !== lastProgressPct) {
+    reset() {
+      renderedStationId = -1;
+      lastAnimBucket = -1;
+      stationEnteredAt = 0;
+      lastTime = -1;
+    },
+    update(st, progressPct, timeSec = 0) {
+      if (timeSec < lastTime) {
+        stationEnteredAt = timeSec;
+      }
+      lastTime = timeSec;
+      if (st.id !== renderedStationId) {
+        stationEnteredAt = timeSec;
+      }
+      const stampAge = Math.max(0, timeSec - stationEnteredAt);
+      const inStampAnim = stampAge < 0.45;
+      const animBucket = inStampAnim ? Math.round(stampAge * 30) : Math.round(progressPct * 120);
+
+      if (st.id !== renderedStationId || animBucket !== lastAnimBucket || inStampAnim) {
         renderedStationId = st.id;
-        lastProgressPct = pctQuant;
-        drawCard(st, progressPct);
+        lastAnimBucket = animBucket;
+        drawCard(st, progressPct, stampAge);
       }
     },
     render(renderer, frame) {
-      const fw = Math.max(320, frame.w || innerWidth);
-      const fh = Math.max(240, frame.h || innerHeight);
+      const fwPx = Math.max(320, frame.w || innerWidth);
+      const fhPx = Math.max(240, frame.h || innerHeight);
       hudCam.left = 0;
-      hudCam.right = fw;
-      hudCam.top = fh;
+      hudCam.right = fwPx;
+      hudCam.top = fhPx;
       hudCam.bottom = 0;
       hudCam.updateProjectionMatrix();
 
-      // 卡片依照畫面短邊自適應縮放（1080p 下約 430x132 px，直式自動縮至安全區內）
-      const shortSide = Math.min(fw, fh);
-      const cardW = Math.min(fw * 0.72, Math.max(240, shortSide * 0.42));
+      const shortSide = Math.min(fwPx, fhPx);
+      const cardW = Math.min(fwPx * 0.74, Math.max(260, shortSide * 0.44));
       const cardH = cardW * (ch / cw);
-      const marginX = fw < fh ? fw * 0.115 : Math.max(22, fw * 0.024);
-      const marginY = fw < fh ? fh * 0.145 : Math.max(20, fh * 0.028);
+      const marginX = fwPx < fhPx ? fwPx * 0.115 : Math.max(22, fwPx * 0.024);
+      const marginY = fwPx < fhPx ? fhPx * 0.145 : Math.max(20, fhPx * 0.026);
 
       plane.scale.set(cardW, cardH, 1);
-      plane.position.set(marginX + cardW * 0.5, fh - marginY - cardH * 0.5, 0);
+      plane.position.set(marginX + cardW * 0.5, fhPx - marginY - cardH * 0.5, 0);
+
+      // 底部置中 Footer：@2026 by Famidoc Chang & Antigravity（網頁版與 MP4 版一致呈現）
+      const footW = Math.min(fwPx * 0.84, Math.max(260, shortSide * 0.40));
+      const footH = footW * (fh / fw);
+      const footMarginBottom = fwPx < fhPx ? Math.max(22, fhPx * 0.045) : Math.max(10, fhPx * 0.012);
+      footerPlane.scale.set(footW, footH, 1);
+      footerPlane.position.set(fwPx * 0.5, footMarginBottom + footH * 0.5, 0);
 
       const prevAuto = renderer.autoClear;
       renderer.autoClear = false;
@@ -364,7 +687,7 @@ H.onAfterRender((renderer, _t, frame) => {
   hud.render(renderer, frame);
 });
 
-// ---- 6. 音訊、攝影機與互動狀態 ----
+// ---- 6. 音訊、活潑推近運鏡與互動狀態 ----
 const audio = createLiveAudio(H);
 let userYawOff = 0;
 let userPitchOff = 0;
@@ -381,12 +704,20 @@ function evalCameraAt(t) {
   const targetPos = [tx - 3.0, 1.5, tz - 4.8];
   const azim = THREE.MathUtils.degToRad(userYawOff);
   const pitchDeg = 46 + userPitchOff;
-  const dist = H.frame.aspect < 1 ? 58 : 53;
+
+  // 在 7 大站核心互動點平滑微推近再拉回，增添動畫片活潑戲劇感
+  let zoomDip = 0;
+  for (const s of STATIONS) {
+    const dt = t - s.focusTime;
+    zoomDip += Math.exp(-(dt * dt) / (2 * 2.1 * 2.1));
+  }
+  const baseDist = H.frame.aspect < 1 ? 58 : 53;
+  const dist = baseDist - Math.min(1, zoomDip) * 4.8;
+
   const pos = polarCameraPos({ target: targetPos, azim, pitchDeg, dist, time: t, drift: 0.09 });
   return { u, tx, tz, targetPos, pos, azim, pitchDeg, dist };
 }
 
-// 驗證攝影機連續性（避免鏡頭瞬移或抽動）
 const cont = checkContinuity((t) => {
   const s = evalCameraAt(t);
   return { pos: s.pos, azim: s.azim, pitchDeg: s.pitchDeg, dist: s.dist };
@@ -412,7 +743,6 @@ H.setCameraController((t, dt, ctx) => {
   }
 });
 
-// 每一步推進列車、觸發 Pop-up 摺立、驅動站點生物與機械動畫
 H.onStep((t, dt) => {
   const u = progressCurve(Math.min(DURATION, Math.max(0, t)));
   const trainX = THREE.MathUtils.lerp(TRAIN_X_START, TRAIN_X_END, u);
@@ -421,7 +751,6 @@ H.onStep((t, dt) => {
 
   train.placeAt(trainX, t);
 
-  // 觸發進入畫面右側後的物件依序摺立（第 2～7 站在觀眾眼前從平躺彈起！）
   for (const item of popList) {
     const reach = item.isFar ? 14.5 : 11.5;
     if (!item.risen && trainX + reach >= item.x) {
@@ -434,7 +763,6 @@ H.onStep((t, dt) => {
     }
   }
 
-  // 站點物理動態與「器官 × 列車」互動
   const chewing = trainX >= -93 && trainX <= -74;
   for (let i = 0; i < anim.jaws.length; i++) {
     const chewAmp = chewing ? 0.56 : 0.14;
@@ -444,7 +772,6 @@ H.onStep((t, dt) => {
 
   for (const e of anim.esophagusArches) {
     const dx = e.x - trainX;
-    // 列車後方拱門微縮推送，列車正經過處微微舒張撐開，形成真實跟車蠕動波
     const peristalsis = Math.abs(dx) < 12 ? Math.sin(dx * 0.45) * 0.13 : Math.sin(t * 2.4 - e.phase) * 0.04;
     e.handle.pivot.scale.y = 1 + peristalsis;
   }
@@ -465,24 +792,20 @@ H.onStep((t, dt) => {
     b.mesh.scale.setScalar(Math.max(0.05, sc));
   }
   for (const r of anim.windmills) {
-    r.rotation.z = t * 1.45;
+    r.rotation.z = t * 1.6;
   }
 
   const inColon = trainX >= 46 && trainX <= 66;
   for (const m of anim.microbes) {
-    m.handle.pivot.rotation.z = Math.sin(t * (inColon ? 5.2 : 3.0) + m.phase) * (inColon ? 0.18 : 0.1);
-    m.handle.pivot.position.y = inColon ? Math.abs(Math.sin(t * 5.2 + m.phase)) * 0.28 : 0;
+    m.handle.pivot.rotation.z = Math.sin(t * (inColon ? 5.6 : 3.2) + m.phase) * (inColon ? 0.2 : 0.1);
+    m.handle.pivot.position.y = inColon ? Math.abs(Math.sin(t * 5.6 + m.phase)) * 0.32 : 0;
   }
 
-  // 器官 × 食物車廂紙雕粒子互動
   interactions.update(t, trainX, train.getCarWorld);
-
-  // 更新微生命系統（中心追隨目前視野焦點）
   life.update(dt, H.target);
 
-  // 更新現在所處站點與 HUD
   currentStation = stationForX(trainX);
-  hud.update(currentStation, u);
+  hud.update(currentStation, u, t);
 
   if (!IS_CAPTURE) {
     audio.stepLive(dt, moving, currentStation);
@@ -490,7 +813,6 @@ H.onStep((t, dt) => {
   }
 });
 
-// 重設事件（供 capture.py 的 restart() 確定性回放使用）
 H.onRestart(() => {
   for (const item of popList) {
     item.risen = false;
@@ -500,14 +822,14 @@ H.onRestart(() => {
   train.placeAt(TRAIN_X_START, 0);
   interactions.update(0, TRAIN_X_START, train.getCarWorld);
   life.reset(H.target);
-  hud.update(STATIONS[0], 0);
+  hud.reset();
+  hud.update(STATIONS[0], 0, 0);
   audio.resetStationCue();
 });
 
-// 啟動引擎
 H.start();
 train.placeAt(TRAIN_X_START, 0);
-hud.update(STATIONS[0], 0);
+hud.update(STATIONS[0], 0, 0);
 
 // ---- 7. 互動網頁控制介面（?capture 錄影模式下不建立任何 DOM 元件！） ----
 if (!IS_CAPTURE) {
@@ -536,7 +858,6 @@ if (!IS_CAPTURE) {
     targetPitchOff = 0;
   });
 
-  // 連結 HTML 互動控制列
   const btnPlay = document.getElementById('btn-play');
   const btnReplay = document.getElementById('btn-replay');
   const btnSound = document.getElementById('btn-sound');
@@ -590,7 +911,6 @@ if (!IS_CAPTURE) {
     btnPlay.textContent = playing ? '⏸ 暫停' : '▶ 繼續';
   }
 
-  // 生成 7 站快捷按鈕
   const stationBtns = STATIONS.map((st) => {
     const b = document.createElement('button');
     b.className = 'st-btn';
@@ -635,10 +955,9 @@ if (!IS_CAPTURE) {
   btnFact?.addEventListener('click', () => setFactOpen(!factOpen));
   factClose?.addEventListener('click', () => setFactOpen(false));
 
-  // 歡迎開播按鈕（一次解鎖瀏覽器音訊並從頭出發）
   if (btnStartJourney) {
     btnStartJourney.disabled = false;
-    btnStartJourney.textContent = '🚂 發車啟程並開啟音樂';
+    btnStartJourney.textContent = '🚂 跟張醫師車長發車去！';
     btnStartJourney.addEventListener('click', () => {
       splash?.classList.add('hidden');
       audio.unlockAndStart();
@@ -646,7 +965,6 @@ if (!IS_CAPTURE) {
     });
   }
 
-  // 初次開啟先暫停於起點等待點擊啟動，避免使用者還沒準備好火車就開走了
   window.__papercraft.pause();
   updatePlayIcon();
 

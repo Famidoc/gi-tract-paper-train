@@ -1,38 +1,41 @@
-// 消化道紙雕小火車：站點資料、溫柔 S 型鐵道幾何、顏色色票與時間軸配置
+// 消化道紙雕小火車：站點資料、溫柔 S 型鐵道幾何、陽光繪本玩具箱色票與時間軸配置
 
 export const DURATION = 72; // 總片長（秒）
 
-// 量身訂製的暖色系繪本紙感色票（拒絕電玩螢光色與死黑灰，以暖奶油紙與溫潤墨色為基調）
+// 張醫師專屬「陽光繪本玩具箱（Toybox & Washi Paper）」明亮馬卡龍色票
 export const PALETTE = {
-  ground: '#e8dcc4',          // 主體暖奶油紙底
-  groundWarm: '#e2ceb0',      // 水彩暖斑
-  groundCool: '#d8d6c2',      // 淡鼠尾草襯斑
-  ink: '#3a2416',             // 深焙可可墨線
-  cream: '#f7efe0',           // 奶油白紙
-  shadowTint: '#9c5c32',      // 暖琥珀陰影色調
-  haze: '#e5d4b6',            // 遠景暖霧
-  railTie: '#8b5e3c',         // 牛皮紙枕木
-  railSteel: '#5f4b3c',       // 暖鐵灰紙軌
-  // 主角列車
-  locoBody: '#c94c38',        // 陶紅車身
-  locoCream: '#f3e5cb',       // 奶油車頂
-  locoGold: '#d99e3b',        // 銅金煙囪與邊飾
-  carBlue: '#4f7a8e',         // 藍灰貨車廂
-  carTeal: '#5b8a7d',         // 藍綠貨車廂
-  carOchre: '#c68d46',        // 赭黃貨車廂
-  // 七大分區生理色票（溫潤紙感）
-  oralPink: '#e28f84',        // 口腔粉珊瑚
-  esophagusRose: '#d67368',   // 食道暖珊瑚
-  stomachTerra: '#d87e4a',    // 胃部暖橘陶
-  acidGold: '#e5b24c',        // 胃液暖金
-  liverPlum: '#96473d',       // 肝臟棗紅
-  gallGreen: '#598d5e',       // 膽囊翠綠
-  pancreasAmber: '#e3bb5b',   // 胰臟鵝黃
-  villiPeach: '#df8c63',      // 小腸絨毛蜜桃橘
-  villiLight: '#f0b68b',      // 絨毛淺暖層
-  colonTeal: '#5d988c',       // 大腸薄荷青
-  waterBlue: '#5690a8',       // 水分回收水藍
-  finishGold: '#daa03b',      // 健康順暢暖陽金
+  ground: '#fdf5e6',          // 陽光暖白棉紙底
+  groundWarm: '#ffe6d4',      // 蜜桃暖斑
+  groundCool: '#dff3f7',      // 晴空淡藍襯斑
+  ink: '#35283d',             // 深靛紫繪本墨線
+  cream: '#fffdf8',           // 雲朵白和紙
+  shadowTint: '#8b93c9',      // 清透薰衣草藍晨光陰影
+  haze: '#edf4fc',            // 清朗晴空遠景霧
+  railTie: '#f0a35c',         // 暖木玩具積木枕木
+  railSteel: '#5b6f94',       // 晴藍灰紙軌
+  // 主角列車（糖果積木配色）
+  locoBody: '#ff6b6b',        // 活力珊瑚草莓紅
+  locoCream: '#fff9eb',       // 雲朵白車頂
+  locoGold: '#ffd166',        // 陽光檸檬黃
+  locoSky: '#4ecdc4',         // 薄荷青鍋爐與飾邊
+  carBlue: '#54b4eb',         // 晴空藍貨車廂
+  carTeal: '#4fd1a5',         // 薄荷綠貨車廂
+  carOchre: '#ffb347',        // 蜜橘黃貨車廂
+  // 七大分區生理馬卡龍色票
+  oralPink: '#ff8fa3',        // 口腔草莓粉
+  esophagusRose: '#ff7b89',   // 食道蜜桃珊瑚
+  stomachTerra: '#ff9f5a',    // 胃部暖陽橘
+  acidGold: '#ffd95a',        // 胃液檸檬金
+  liverPlum: '#e05d6f',       // 肝臟亮莓紅
+  gallGreen: '#43c59e',       // 膽囊清翠薄荷綠
+  pancreasAmber: '#ffe066',   // 胰臟奶油鵝黃
+  villiPeach: '#ff9671',      // 小腸絨毛蜜桃橘
+  villiLight: '#ffc4a3',      // 絨毛淺暖層
+  colonTeal: '#45c4b0',       // 大腸薄荷青
+  waterBlue: '#56ccf2',       // 水分回收晴空藍
+  finishGold: '#ffc947',      // 健康順暢向日葵金
+  // 和紙膠帶與花紋專用糖果色系
+  washiColors: ['#ff8fa3', '#54b4eb', '#ffd166', '#4fd1a5', '#b39ddb', '#ff9f5a'],
 };
 
 // 全程 S 型微彎鐵道座標 (X: -102 .. +102)
@@ -49,7 +52,7 @@ export function trackAngle(x) {
   return Math.atan2(-dz, dx * 2); // Three.js Y 軸逆時針旋轉角，車頭朝 +X
 }
 
-// 七大消化道站點定義
+// 七大消化道站點定義（含專屬旅遊集章郵戳資料）
 export const STATIONS = [
   {
     id: 1,
@@ -58,6 +61,9 @@ export const STATIONS = [
     en: 'ORAL CAVITY',
     sub: '牙齒咀嚼・唾液澱粉酶',
     accent: PALETTE.oralPink,
+    zoneTint: '#ffdde5',
+    stampText: '咀嚼讚',
+    stampIcon: 'tooth',
     x: -84,
     timeSec: 4.5,
     focusTime: 5.0,
@@ -72,6 +78,9 @@ export const STATIONS = [
     en: 'ESOPHAGUS',
     sub: '會厭把關・波浪蠕動',
     accent: PALETTE.esophagusRose,
+    zoneTint: '#ffe3d8',
+    stampText: '順順吞',
+    stampIcon: 'wave',
     x: -56,
     timeSec: 15.5,
     focusTime: 16.0,
@@ -86,6 +95,9 @@ export const STATIONS = [
     en: 'STOMACH',
     sub: '胃酸殺菌・胃蛋白酶分解',
     accent: PALETTE.stomachTerra,
+    zoneTint: '#ffe9ce',
+    stampText: '攪拌好',
+    stampIcon: 'boiler',
     x: -28,
     timeSec: 26.0,
     focusTime: 26.5,
@@ -100,6 +112,9 @@ export const STATIONS = [
     en: 'DUODENUM',
     sub: '肝膽胰液・黃金交會站',
     accent: PALETTE.liverPlum,
+    zoneTint: '#fff4c8',
+    stampText: '酵素齊',
+    stampIcon: 'drops',
     x: 0,
     timeSec: 36.0,
     focusTime: 36.5,
@@ -114,6 +129,9 @@ export const STATIONS = [
     en: 'SMALL INTESTINE',
     sub: '絨毛森林・營養大吸收',
     accent: PALETTE.villiPeach,
+    zoneTint: '#ffe6d8',
+    stampText: '滿載星',
+    stampIcon: 'star',
     x: 28,
     timeSec: 46.5,
     focusTime: 47.0,
@@ -128,6 +146,9 @@ export const STATIONS = [
     en: 'LARGE INTESTINE',
     sub: '水分回收・益生菌守護',
     accent: PALETTE.colonTeal,
+    zoneTint: '#d6f5ec',
+    stampText: '好菌多',
+    stampIcon: 'microbe',
     x: 56,
     timeSec: 57.0,
     focusTime: 57.5,
@@ -142,6 +163,9 @@ export const STATIONS = [
     en: 'HEALTHY FINISH',
     sub: '多喝水・多蔬果・順暢健康',
     accent: PALETTE.finishGold,
+    zoneTint: '#fff3bf',
+    stampText: '順暢通',
+    stampIcon: 'trophy',
     x: 84,
     timeSec: 68.0,
     focusTime: 68.5,
