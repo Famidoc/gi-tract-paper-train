@@ -329,17 +329,24 @@
   }
   @media (max-width: 720px) {
     #fact-card {
-      top: 12px;
-      right: 12px;
-      width: calc(100vw - 24px);
-      padding: 16px 18px;
+      top: 112px;
+      right: 10px;
+      left: 10px;
+      width: auto;
+      max-width: none;
+      padding: 12px 14px;
+      background: rgba(255, 253, 247, 0.94);
     }
-    #fact-title { font-size: 17px; }
-    #fact-body { font-size: 14.5px; }
-    #fact-tip { font-size: 13.5px; }
-    .bottom-dock { bottom: 52px; }
-    .st-btn { font-size: 13px; padding: 5px 10px; }
-    .ctrl-btn { font-size: 13px; padding: 5px 10px; }
+    .fact-head { margin-bottom: 6px; }
+    #fact-badge { font-size: 12.5px; padding: 3px 10px; }
+    #fact-title { font-size: 15.5px; margin-bottom: 5px; }
+    #fact-body { font-size: 13.5px; line-height: 1.55; margin-bottom: 8px; }
+    #fact-tip { font-size: 12.5px; line-height: 1.45; padding: 8px 10px; }
+    .bottom-dock { bottom: 42px; width: calc(100vw - 16px); }
+    .station-nav { padding: 6px 7px; gap: 5px; }
+    .st-btn { font-size: 13px; padding: 5px 9px; }
+    .ctrl-bar { padding: 5px 10px; gap: 4px; }
+    .ctrl-btn { font-size: 13px; padding: 5px 9px; }
     .time-pill { font-size: 12.5px; }
   }
 </style>

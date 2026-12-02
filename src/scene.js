@@ -276,6 +276,17 @@ life.fallers({
 });
 
 // ---- 5. WebGL 正交 HUD：左上角「旅遊集章護照明信片」＋ 底部「@2026 by Famidoc Chang & Antigravity」Footer ----
+function roundRectPath(c, x, y, w, h, r) {
+  const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+  c.beginPath();
+  c.moveTo(x + rad, y);
+  c.arcTo(x + w, y, x + w, y + h, rad);
+  c.arcTo(x + w, y + h, x, y + h, rad);
+  c.arcTo(x, y + h, x, y, rad);
+  c.arcTo(x, y, x + w, y, rad);
+  c.closePath();
+}
+
 function createWebGLStationHUD() {
   const cw = 780;
   const ch = 264;
@@ -322,8 +333,7 @@ function createWebGLStationHUD() {
     fCtx.shadowBlur = 10;
     fCtx.shadowOffsetY = 3;
     fCtx.fillStyle = 'rgba(255, 253, 248, 0.92)';
-    fCtx.beginPath();
-    fCtx.roundRect(x, y, w, h, r);
+    roundRectPath(fCtx, x, y, w, h, r);
     fCtx.fill();
     fCtx.restore();
 
@@ -332,8 +342,7 @@ function createWebGLStationHUD() {
     fCtx.strokeStyle = 'rgba(139, 147, 201, 0.72)';
     fCtx.lineWidth = 2;
     fCtx.setLineDash([7, 5]);
-    fCtx.beginPath();
-    fCtx.roundRect(x + 4, y + 4, w - 8, h - 8, r - 4);
+    roundRectPath(fCtx, x + 4, y + 4, w - 8, h - 8, r - 4);
     fCtx.stroke();
     fCtx.restore();
 
@@ -389,8 +398,7 @@ function createWebGLStationHUD() {
         ctx.stroke();
       }
     } else if (icon === 'boiler') {
-      ctx.beginPath();
-      ctx.roundRect(-14, -12, 28, 24, 9);
+      roundRectPath(ctx, -14, -12, 28, 24, 9);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(-5, -1, 2.4, 0, Math.PI * 2);
@@ -457,8 +465,7 @@ function createWebGLStationHUD() {
 
     // 郵票齒孔波浪外框路徑
     const traceStampCard = () => {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, 18);
+      roundRectPath(ctx, x, y, w, h, 18);
     };
 
     // 陰影 ＋ 雲朵白明信片底板
@@ -549,8 +556,7 @@ function createWebGLStationHUD() {
     ctx.strokeStyle = P2.rgba(st.accent, 0.65);
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 5]);
-    ctx.beginPath();
-    ctx.roundRect(x + 20, y + 54, w - 30, h - 68, 12);
+    roundRectPath(ctx, x + 20, y + 54, w - 30, h - 68, 12);
     ctx.stroke();
     ctx.restore();
 
@@ -658,18 +664,29 @@ function createWebGLStationHUD() {
       hudCam.updateProjectionMatrix();
 
       const shortSide = Math.min(fwPx, fhPx);
-      const cardW = Math.min(fwPx * 0.74, Math.max(260, shortSide * 0.44));
+      const isPortraitWeb = fwPx < fhPx && !IS_CAPTURE;
+      const cardW = isPortraitWeb
+        ? Math.min(fwPx * 0.68, 275)
+        : Math.min(fwPx * 0.74, Math.max(260, shortSide * 0.44));
       const cardH = cardW * (ch / cw);
-      const marginX = fwPx < fhPx ? fwPx * 0.115 : Math.max(22, fwPx * 0.024);
-      const marginY = fwPx < fhPx ? fhPx * 0.145 : Math.max(20, fhPx * 0.026);
+      const marginX = isPortraitWeb
+        ? Math.max(10, fwPx * 0.025)
+        : (fwPx < fhPx ? fwPx * 0.115 : Math.max(22, fwPx * 0.024));
+      const marginY = isPortraitWeb
+        ? Math.max(10, fhPx * 0.015)
+        : (fwPx < fhPx ? fhPx * 0.145 : Math.max(20, fhPx * 0.026));
 
       plane.scale.set(cardW, cardH, 1);
       plane.position.set(marginX + cardW * 0.5, fhPx - marginY - cardH * 0.5, 0);
 
       // 底部置中 Footer：@2026 by Famidoc Chang & Antigravity（網頁版與 MP4 版一致呈現）
-      const footW = Math.min(fwPx * 0.84, Math.max(260, shortSide * 0.40));
+      const footW = isPortraitWeb
+        ? Math.min(fwPx * 0.88, 320)
+        : Math.min(fwPx * 0.84, Math.max(260, shortSide * 0.40));
       const footH = footW * (fh / fw);
-      const footMarginBottom = fwPx < fhPx ? Math.max(22, fhPx * 0.045) : Math.max(10, fhPx * 0.012);
+      const footMarginBottom = isPortraitWeb
+        ? 8
+        : (fwPx < fhPx ? Math.max(22, fhPx * 0.045) : Math.max(10, fhPx * 0.012));
       footerPlane.scale.set(footW, footH, 1);
       footerPlane.position.set(fwPx * 0.5, footMarginBottom + footH * 0.5, 0);
 
